@@ -1,0 +1,33 @@
+:root {
+    --dark-green: #484f4f;
+    --light-brown: #c8c3cc;
+    --brown: #563f46;
+    --light-green:  #8ca3a3;
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "JetBrains Mono", monospace;
+}
+
+body{
+    width: 100%;
+    height: 100vh;
+    color: white;
+}
+
+.container{
+    background-color: var(--dark-green);
+    text-align: center;
+}
+
+.container h1 {
+    font-weight: 600;
+}
+
+.editor {
+    background-color: var(--brown);
+    text-align: start;
+    display: flex;
+}
