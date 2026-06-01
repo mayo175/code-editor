@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code editor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+</head>
+
+<body>
+    <section class='container'>
+        <h1>Code Editor 🤖</h1>
+
+        <div class="editor">
+            <div class="left">
+                <label><i class="bx bxl-html5"></i>HTML</label>
+                <textarea id="html-code"></textarea>
+                
+                <label><i class="bx bxl-css3"></i>CSS</label>
+                <textarea id="css-code"></textarea>
+                
+                <label><i class="bx bxl-javascript"></i>Javascript</label>
+                <textarea id="js-code"></textarea>
+            </div>
+            <div class="right">
+                <label><i class="bx bx-play"></i>Output</label>
+                <iframe id="output"></iframe>
+            </div>
+        </div>
+        
+    </section>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
