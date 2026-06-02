@@ -1,26 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>API Tester — Code Editor Backend</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     :root {
-      --bg:        #0d0f14;
-      --surface:   #161920;
-      --card:      #1e2230;
-      --border:    #2a2f45;
-      --accent:    #6c63ff;
-      --accent2:   #00d4aa;
-      --danger:    #ff5757;
-      --success:   #00d4aa;
-      --text:      #e2e8f0;
-      --muted:     #64748b;
-      --input-bg:  #111420;
+      --bg: #0d0f14;
+      --surface: #161920;
+      --card: #1e2230;
+      --border: #2a2f45;
+      --accent: #6c63ff;
+      --accent2: #00d4aa;
+      --danger: #ff5757;
+      --success: #00d4aa;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --input-bg: #111420;
     }
 
     body {
@@ -36,6 +45,7 @@
       text-align: center;
       margin-bottom: 2.5rem;
     }
+
     header h1 {
       font-size: 1.8rem;
       font-weight: 700;
@@ -45,6 +55,7 @@
       background-clip: text;
       letter-spacing: -0.5px;
     }
+
     header p {
       color: var(--muted);
       margin-top: 0.4rem;
@@ -66,31 +77,61 @@
       margin-right: auto;
       font-size: 0.82rem;
     }
-    #token-banner.visible { display: flex; }
+
+    #token-banner.visible {
+      display: flex;
+    }
+
     #token-banner .dot {
-      width: 8px; height: 8px; border-radius: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
       background: var(--accent2);
       flex-shrink: 0;
       animation: pulse 1.8s ease-in-out infinite;
     }
+
     @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%       { opacity: 0.4; transform: scale(0.85); }
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.4;
+        transform: scale(0.85);
+      }
     }
-    #token-banner span { color: var(--muted); }
+
+    #token-banner span {
+      color: var(--muted);
+    }
+
     #token-banner code {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.78rem;
       color: var(--accent2);
       word-break: break-all;
     }
+
     #clear-token-btn {
-      margin-left: auto; flex-shrink: 0;
-      background: none; border: none; cursor: pointer;
-      color: var(--danger); font-size: 0.8rem; padding: 0.2rem 0.5rem;
-      border-radius: 5px; transition: background 0.2s;
+      margin-left: auto;
+      flex-shrink: 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--danger);
+      font-size: 0.8rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 5px;
+      transition: background 0.2s;
     }
-    #clear-token-btn:hover { background: rgba(255,87,87,0.1); }
+
+    #clear-token-btn:hover {
+      background: rgba(255, 87, 87, 0.1);
+    }
 
     /* ── Tab bar ── */
     .tabs {
@@ -103,6 +144,7 @@
       max-width: 860px;
       margin: 0 auto 1.5rem;
     }
+
     .tab-btn {
       flex: 1;
       padding: 0.6rem 1rem;
@@ -116,11 +158,16 @@
       cursor: pointer;
       transition: all 0.2s;
     }
-    .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
     .tab-btn.active {
       background: linear-gradient(135deg, var(--accent), #8b83ff);
       color: #fff;
-      box-shadow: 0 2px 12px rgba(108,99,255,0.35);
+      box-shadow: 0 2px 12px rgba(108, 99, 255, 0.35);
     }
 
     /* ── Panels ── */
@@ -131,7 +178,10 @@
       gap: 1.5rem;
       grid-template-columns: 1fr 1fr;
     }
-    .panel.active { display: grid; }
+
+    .panel.active {
+      display: grid;
+    }
 
     /* ── Cards ── */
     .card {
@@ -140,6 +190,7 @@
       border-radius: 14px;
       padding: 1.5rem;
     }
+
     .card h2 {
       font-size: 0.95rem;
       font-weight: 600;
@@ -148,6 +199,7 @@
       align-items: center;
       gap: 0.5rem;
     }
+
     .card h2 .badge {
       font-size: 0.7rem;
       font-weight: 600;
@@ -156,12 +208,27 @@
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
-    .badge-post  { background: rgba(108,99,255,0.2); color: var(--accent); }
-    .badge-get   { background: rgba(0,212,170,0.2);  color: var(--accent2); }
-    .badge-put   { background: rgba(255,171,64,0.2); color: #ffab40; }
+
+    .badge-post {
+      background: rgba(108, 99, 255, 0.2);
+      color: var(--accent);
+    }
+
+    .badge-get {
+      background: rgba(0, 212, 170, 0.2);
+      color: var(--accent2);
+    }
+
+    .badge-put {
+      background: rgba(255, 171, 64, 0.2);
+      color: #ffab40;
+    }
 
     /* ── Form fields ── */
-    .field { margin-bottom: 1rem; }
+    .field {
+      margin-bottom: 1rem;
+    }
+
     .field label {
       display: block;
       font-size: 0.78rem;
@@ -171,7 +238,9 @@
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
-    .field input, .field textarea {
+
+    .field input,
+    .field textarea {
       width: 100%;
       background: var(--input-bg);
       border: 1px solid var(--border);
@@ -183,11 +252,17 @@
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .field input:focus, .field textarea:focus {
+
+    .field input:focus,
+    .field textarea:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(108,99,255,0.15);
+      box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.15);
     }
-    .field textarea { resize: vertical; min-height: 70px; }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
 
     /* ── Buttons ── */
     .send-btn {
@@ -204,18 +279,33 @@
       transition: opacity 0.2s, transform 0.15s;
       margin-top: 0.5rem;
     }
-    .send-btn:hover  { opacity: 0.9; }
-    .send-btn:active { transform: scale(0.98); }
-    .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .send-btn:hover {
+      opacity: 0.9;
+    }
+
+    .send-btn:active {
+      transform: scale(0.98);
+    }
+
+    .send-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
 
     /* ── Response panel ── */
-    .response-card { display: flex; flex-direction: column; }
+    .response-card {
+      display: flex;
+      flex-direction: column;
+    }
+
     .response-card .response-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 0.8rem;
     }
+
     .status-pill {
       font-size: 0.75rem;
       font-weight: 600;
@@ -223,9 +313,25 @@
       border-radius: 20px;
       display: none;
     }
-    .status-pill.ok      { background: rgba(0,212,170,0.15); color: var(--success); display: inline-block; }
-    .status-pill.error   { background: rgba(255,87,87,0.15);  color: var(--danger);  display: inline-block; }
-    .status-pill.pending { background: rgba(108,99,255,0.15); color: var(--accent);  display: inline-block; }
+
+    .status-pill.ok {
+      background: rgba(0, 212, 170, 0.15);
+      color: var(--success);
+      display: inline-block;
+    }
+
+    .status-pill.error {
+      background: rgba(255, 87, 87, 0.15);
+      color: var(--danger);
+      display: inline-block;
+    }
+
+    .status-pill.pending {
+      background: rgba(108, 99, 255, 0.15);
+      color: var(--accent);
+      display: inline-block;
+    }
+
     pre.response-body {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.78rem;
@@ -241,13 +347,20 @@
       min-height: 160px;
       color: var(--muted);
     }
-    pre.response-body.success { color: var(--accent2); }
-    pre.response-body.fail    { color: var(--danger); }
+
+    pre.response-body.success {
+      color: var(--accent2);
+    }
+
+    pre.response-body.fail {
+      color: var(--danger);
+    }
 
     /* ── Profile: single column layout ── */
     #panel-profile {
       grid-template-columns: 1fr;
     }
+
     #panel-profile .inner-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -256,8 +369,13 @@
 
     /* ── Responsive ── */
     @media (max-width: 640px) {
-      .panel { grid-template-columns: 1fr; }
-      #panel-profile .inner-grid { grid-template-columns: 1fr; }
+      .panel {
+        grid-template-columns: 1fr;
+      }
+
+      #panel-profile .inner-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* ── URL display ── */
@@ -276,230 +394,323 @@
     }
   </style>
 </head>
+
 <body>
 
-<header>
-  <h1>⚡ API Tester</h1>
-  <p>Code Editor Backend — Test your endpoints live</p>
-</header>
+  <header>
+    <h1>⚡ API Tester</h1>
+    <p>Code Editor Backend — Test your endpoints live</p>
+  </header>
 
-<!-- Token banner -->
-<div id="token-banner">
-  <div class="dot"></div>
-  <span>Token stored:</span>
-  <code id="token-display"></code>
-  <button id="clear-token-btn" onclick="clearToken()">✕ Clear</button>
-</div>
-
-<!-- Tabs -->
-<div class="tabs">
-  <button class="tab-btn active" onclick="switchTab('register', this)">Register</button>
-  <button class="tab-btn" onclick="switchTab('login', this)">Login</button>
-  <button class="tab-btn" onclick="switchTab('profile', this)">Profile</button>
-</div>
-
-<!-- ─── Register Panel ─── -->
-<div id="panel-register" class="panel active">
-  <div class="card">
-    <h2>Register <span class="badge badge-post">POST</span></h2>
-    <div class="url-display">POST http://localhost:8000/api/accounts/register/</div>
-    <div class="field"><label>Email</label><input id="reg-email" type="email" placeholder="you@example.com" /></div>
-    <div class="field"><label>Username</label><input id="reg-username" type="text" placeholder="yourname" /></div>
-    <div class="field"><label>Password</label><input id="reg-password" type="password" placeholder="min 8 chars" /></div>
-    <div class="field"><label>Confirm Password</label><input id="reg-password2" type="password" placeholder="repeat password" /></div>
-    <button class="send-btn" onclick="doRegister()">Send Request →</button>
+  <!-- Token banner -->
+  <div id="token-banner">
+    <div class="dot"></div>
+    <span>Token stored:</span>
+    <code id="token-display"></code>
+    <button id="clear-token-btn" onclick="clearToken()">✕ Clear</button>
   </div>
-  <div class="card response-card">
-    <div class="response-header">
-      <h2>Response</h2>
-      <span id="reg-status" class="status-pill"></span>
-    </div>
-    <pre class="response-body" id="reg-response">// Response will appear here...</pre>
-  </div>
-</div>
 
-<!-- ─── Login Panel ─── -->
-<div id="panel-login" class="panel">
-  <div class="card">
-    <h2>Login <span class="badge badge-post">POST</span></h2>
-    <div class="url-display">POST http://localhost:8000/api/accounts/login/</div>
-    <div class="field"><label>Email</label><input id="login-email" type="email" placeholder="you@example.com" /></div>
-    <div class="field"><label>Password</label><input id="login-password" type="password" placeholder="your password" /></div>
-    <button class="send-btn" onclick="doLogin()">Send Request →</button>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('register', this)">Register</button>
+    <button class="tab-btn" onclick="switchTab('login', this)">Login</button>
+    <button class="tab-btn" onclick="switchTab('profile', this)">Profile</button>
+    <button class="tab-btn" onclick="switchTab('projects', this)">Projects</button>
   </div>
-  <div class="card response-card">
-    <div class="response-header">
-      <h2>Response</h2>
-      <span id="login-status" class="status-pill"></span>
-    </div>
-    <pre class="response-body" id="login-response">// Response will appear here...</pre>
-  </div>
-</div>
 
-<!-- ─── Profile Panel ─── -->
-<div id="panel-profile" class="panel">
-  <div class="inner-grid">
-    <!-- GET -->
+  <!-- ─── Register Panel ─── -->
+  <div id="panel-register" class="panel active">
     <div class="card">
-      <h2>Get Profile <span class="badge badge-get">GET</span></h2>
-      <div class="url-display">GET http://localhost:8000/api/accounts/profile/</div>
-      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1rem;">
-        Uses the token stored from login / register automatically.
-      </p>
-      <button class="send-btn" onclick="doGetProfile()">Send Request →</button>
+      <h2>Register <span class="badge badge-post">POST</span></h2>
+      <div class="url-display">POST http://localhost:8000/api/accounts/register/</div>
+      <div class="field"><label>Email</label><input id="reg-email" type="email" placeholder="you@example.com" /></div>
+      <div class="field"><label>Username</label><input id="reg-username" type="text" placeholder="yourname" /></div>
+      <div class="field"><label>Password</label><input id="reg-password" type="password" placeholder="min 8 chars" />
+      </div>
+      <div class="field"><label>Confirm Password</label><input id="reg-password2" type="password"
+          placeholder="repeat password" /></div>
+      <button class="send-btn" onclick="doRegister()">Register →</button>
     </div>
     <div class="card response-card">
       <div class="response-header">
         <h2>Response</h2>
-        <span id="get-profile-status" class="status-pill"></span>
+        <span id="reg-status" class="status-pill"></span>
       </div>
-      <pre class="response-body" id="get-profile-response">// Response will appear here...</pre>
+      <pre class="response-body" id="reg-response">// Response will appear here...</pre>
     </div>
+  </div>
 
-    <!-- PUT -->
+  <!-- ─── Login Panel ─── -->
+  <div id="panel-login" class="panel">
     <div class="card">
-      <h2>Update Profile <span class="badge badge-put">PUT</span></h2>
-      <div class="url-display">PUT http://localhost:8000/api/accounts/profile/</div>
-      <div class="field"><label>Username</label><input id="put-username" type="text" placeholder="new username" /></div>
-      <div class="field"><label>Bio</label><textarea id="put-bio" placeholder="Tell us about yourself..."></textarea></div>
-      <button class="send-btn" onclick="doPutProfile()">Send Request →</button>
+      <h2>Login <span class="badge badge-post">POST</span></h2>
+      <div class="url-display">POST http://localhost:8000/api/accounts/login/</div>
+      <div class="field"><label>Email</label><input id="login-email" type="email" placeholder="you@example.com" /></div>
+      <div class="field"><label>Password</label><input id="login-password" type="password"
+          placeholder="your password" /></div>
+      <button class="send-btn" onclick="doLogin()">Login →</button>
     </div>
     <div class="card response-card">
       <div class="response-header">
         <h2>Response</h2>
-        <span id="put-profile-status" class="status-pill"></span>
+        <span id="login-status" class="status-pill"></span>
       </div>
-      <pre class="response-body" id="put-profile-response">// Response will appear here...</pre>
+      <pre class="response-body" id="login-response">// Response will appear here...</pre>
     </div>
   </div>
-</div>
 
-<script>
-  const API = 'http://localhost:8000/api/accounts';
-  let token = localStorage.getItem('api_token') || null;
+  <!-- ─── Profile Panel ─── -->
+  <div id="panel-profile" class="panel">
+    <div class="inner-grid">
+      <!-- GET -->
+      <div class="card">
+        <h2>Get Profile <span class="badge badge-get">GET</span></h2>
+        <div class="url-display">GET http://localhost:8000/api/accounts/profile/</div>
+        <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1rem;">
+          Uses the token stored from login / register automatically.
+        </p>
+        <button class="send-btn" onclick="doGetProfile()">Get Profile</button>
+      </div>
+      <div class="card response-card">
+        <div class="response-header">
+          <h2>Response</h2>
+          <span id="get-profile-status" class="status-pill"></span>
+        </div>
+        <pre class="response-body" id="get-profile-response">// Response will appear here...</pre>
+      </div>
 
-  // ── Token UI ──────────────────────────────────────────────
-  function updateTokenBanner() {
-    const banner = document.getElementById('token-banner');
-    const display = document.getElementById('token-display');
-    if (token) {
-      display.textContent = token.slice(0, 20) + '…';
-      banner.classList.add('visible');
-    } else {
-      banner.classList.remove('visible');
+      <!-- PUT -->
+      <div class="card">
+        <h2>Update Profile <span class="badge badge-put">PUT</span></h2>
+        <div class="url-display">PUT http://localhost:8000/api/accounts/profile/</div>
+        <div class="field"><label>Username</label><input id="put-username" type="text" placeholder="new username" />
+        </div>
+        <div class="field"><label>Bio</label><textarea id="put-bio" placeholder="Tell us about yourself..."></textarea>
+        </div>
+        <button class="send-btn" onclick="doPutProfile()">Update</button>
+      </div>
+      <div class="card response-card">
+        <div class="response-header">
+          <h2>Response</h2>
+          <span id="put-profile-status" class="status-pill"></span>
+        </div>
+        <pre class="response-body" id="put-profile-response">// Response will appear here...</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Projects Panel ─── -->
+  <div id="panel-projects" class="panel">
+    <div class="card">
+      <h2>Create Project <span class="badge badge-post">POST</span></h2>
+      <div class="url-display">POST http://localhost:8000/api/projects/</div>
+      <div class="field"><label>Name</label><input id="proj-name" type="text" placeholder="My Portfolio" /></div>
+      <div class="field"><label>Description</label><textarea id="proj-desc" placeholder="What does this project do?"></textarea></div>
+      <button class="send-btn" onclick="doCreateProject()">Create Project →</button>
+    </div>
+    <div class="card response-card">
+      <div class="response-header">
+        <h2>Response</h2>
+        <span id="create-proj-status" class="status-pill"></span>
+      </div>
+      <pre class="response-body" id="create-proj-response">// Response will appear here...</pre>
+    </div>
+
+    <div class="card">
+      <h2>List Projects <span class="badge badge-get">GET</span></h2>
+      <div class="url-display">GET http://localhost:8000/api/projects/</div>
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1rem;">Returns all projects owned by the logged-in user.</p>
+      <button class="send-btn" onclick="doListProjects()">Get My Projects →</button>
+    </div>
+    <div class="card response-card">
+      <div class="response-header">
+        <h2>Response</h2>
+        <span id="list-proj-status" class="status-pill"></span>
+      </div>
+      <pre class="response-body" id="list-proj-response">// Response will appear here...</pre>
+    </div>
+
+    <div class="card">
+      <h2>Delete Project <span class="badge badge-put" style="background:rgba(255,87,87,0.15);color:#ff5757">DELETE</span></h2>
+      <div class="url-display">DELETE http://localhost:8000/api/projects/&lt;id&gt;/</div>
+      <div class="field"><label>Project ID</label><input id="del-proj-id" type="number" placeholder="e.g. 1" /></div>
+      <button class="send-btn" style="background:linear-gradient(135deg,#ff5757,#ff8a80)" onclick="doDeleteProject()">Delete Project →</button>
+    </div>
+    <div class="card response-card">
+      <div class="response-header">
+        <h2>Response</h2>
+        <span id="del-proj-status" class="status-pill"></span>
+      </div>
+      <pre class="response-body" id="del-proj-response">// Response will appear here...</pre>
+    </div>
+  </div>
+
+  <script>
+    const API = 'http://localhost:8000/api/accounts';
+    let token = localStorage.getItem('api_token') || null;
+
+    // ── Token UI ──────────────────────────────────────────────
+    function updateTokenBanner() {
+      const banner = document.getElementById('token-banner');
+      const display = document.getElementById('token-display');
+      if (token) {
+        display.textContent = token.slice(0, 20) + '…';
+        banner.classList.add('visible');
+      } else {
+        banner.classList.remove('visible');
+      }
     }
-  }
 
-  function storeToken(t) {
-    token = t;
-    localStorage.setItem('api_token', t);
+    function storeToken(t) {
+      token = t;
+      localStorage.setItem('api_token', t);
+      updateTokenBanner();
+    }
+
+    function clearToken() {
+      token = null;
+      localStorage.removeItem('api_token');
+      updateTokenBanner();
+    }
+
     updateTokenBanner();
-  }
 
-  function clearToken() {
-    token = null;
-    localStorage.removeItem('api_token');
-    updateTokenBanner();
-  }
-
-  updateTokenBanner();
-
-  // ── Tab switching ─────────────────────────────────────────
-  function switchTab(name, btn) {
-    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById('panel-' + name).classList.add('active');
-    btn.classList.add('active');
-  }
-
-  // ── Helpers ───────────────────────────────────────────────
-  function showResponse(preId, statusId, statusCode, data, ok) {
-    const pre = document.getElementById(preId);
-    const pill = document.getElementById(statusId);
-    pre.textContent = JSON.stringify(data, null, 2);
-    pre.className = 'response-body ' + (ok ? 'success' : 'fail');
-    pill.textContent = statusCode;
-    pill.className = 'status-pill ' + (ok ? 'ok' : 'error');
-  }
-
-  function showPending(preId, statusId) {
-    const pre = document.getElementById(preId);
-    const pill = document.getElementById(statusId);
-    pre.textContent = 'Sending...';
-    pre.className = 'response-body';
-    pill.textContent = '...';
-    pill.className = 'status-pill pending';
-  }
-
-  async function request(method, url, body, useToken) {
-    const headers = { 'Content-Type': 'application/json' };
-    if (useToken && token) headers['Authorization'] = 'Token ' + token;
-    const opts = { method, headers };
-    if (body) opts.body = JSON.stringify(body);
-    const res = await fetch(url, opts);
-    let data;
-    try { data = await res.json(); } catch { data = { detail: 'Non-JSON response' }; }
-    return { status: res.status, ok: res.ok, data };
-  }
-
-  // ── Register ──────────────────────────────────────────────
-  async function doRegister() {
-    showPending('reg-response', 'reg-status');
-    try {
-      const { status, ok, data } = await request('POST', `${API}/register/`, {
-        email:     document.getElementById('reg-email').value,
-        username:  document.getElementById('reg-username').value,
-        password:  document.getElementById('reg-password').value,
-        password2: document.getElementById('reg-password2').value,
-      });
-      showResponse('reg-response', 'reg-status', status, data, ok);
-      if (ok && data.token) storeToken(data.token);
-    } catch (e) {
-      showResponse('reg-response', 'reg-status', 'ERR', { error: e.message }, false);
+    // ── Tab switching ─────────────────────────────────────────
+    function switchTab(name, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('panel-' + name).classList.add('active');
+      btn.classList.add('active');
     }
-  }
 
-  // ── Login ─────────────────────────────────────────────────
-  async function doLogin() {
-    showPending('login-response', 'login-status');
-    try {
-      const { status, ok, data } = await request('POST', `${API}/login/`, {
-        email:    document.getElementById('login-email').value,
-        password: document.getElementById('login-password').value,
-      });
-      showResponse('login-response', 'login-status', status, data, ok);
-      if (ok && data.token) storeToken(data.token);
-    } catch (e) {
-      showResponse('login-response', 'login-status', 'ERR', { error: e.message }, false);
+    // ── Helpers ───────────────────────────────────────────────
+    function showResponse(preId, statusId, statusCode, data, ok) {
+      const pre = document.getElementById(preId);
+      const pill = document.getElementById(statusId);
+      pre.textContent = JSON.stringify(data, null, 2);
+      pre.className = 'response-body ' + (ok ? 'success' : 'fail');
+      pill.textContent = statusCode;
+      pill.className = 'status-pill ' + (ok ? 'ok' : 'error');
     }
-  }
 
-  // ── Get Profile ───────────────────────────────────────────
-  async function doGetProfile() {
-    showPending('get-profile-response', 'get-profile-status');
-    try {
-      const { status, ok, data } = await request('GET', `${API}/profile/`, null, true);
-      showResponse('get-profile-response', 'get-profile-status', status, data, ok);
-    } catch (e) {
-      showResponse('get-profile-response', 'get-profile-status', 'ERR', { error: e.message }, false);
+    function showPending(preId, statusId) {
+      const pre = document.getElementById(preId);
+      const pill = document.getElementById(statusId);
+      pre.textContent = 'Sending...';
+      pre.className = 'response-body';
+      pill.textContent = '...';
+      pill.className = 'status-pill pending';
     }
-  }
 
-  // ── Update Profile ────────────────────────────────────────
-  async function doPutProfile() {
-    showPending('put-profile-response', 'put-profile-status');
-    const body = {};
-    const u = document.getElementById('put-username').value;
-    const b = document.getElementById('put-bio').value;
-    if (u) body.username = u;
-    if (b) body.bio = b;
-    try {
-      const { status, ok, data } = await request('PUT', `${API}/profile/`, body, true);
-      showResponse('put-profile-response', 'put-profile-status', status, data, ok);
-    } catch (e) {
-      showResponse('put-profile-response', 'put-profile-status', 'ERR', { error: e.message }, false);
+    async function request(method, url, body, useToken) {
+      const headers = { 'Content-Type': 'application/json' };
+      if (useToken && token) headers['Authorization'] = 'Token ' + token;
+      const opts = { method, headers };
+      if (body) opts.body = JSON.stringify(body);
+      const res = await fetch(url, opts);
+      let data;
+      try { data = await res.json(); } catch { data = { detail: 'Non-JSON response' }; }
+      return { status: res.status, ok: res.ok, data };
     }
-  }
-</script>
+
+    // ── Register ──────────────────────────────────────────────
+    async function doRegister() {
+      showPending('reg-response', 'reg-status');
+      try {
+        const { status, ok, data } = await request('POST', `${API}/register/`, {
+          email: document.getElementById('reg-email').value,
+          username: document.getElementById('reg-username').value,
+          password: document.getElementById('reg-password').value,
+          password2: document.getElementById('reg-password2').value,
+        });
+        showResponse('reg-response', 'reg-status', status, data, ok);
+        if (ok && data.token) storeToken(data.token);
+      } catch (e) {
+        showResponse('reg-response', 'reg-status', 'ERR', { error: e.message }, false);
+      }
+    }
+
+    // ── Login ─────────────────────────────────────────────────
+    async function doLogin() {
+      showPending('login-response', 'login-status');
+      try {
+        const { status, ok, data } = await request('POST', `${API}/login/`, {
+          email: document.getElementById('login-email').value,
+          password: document.getElementById('login-password').value,
+        });
+        showResponse('login-response', 'login-status', status, data, ok);
+        if (ok && data.token) storeToken(data.token);
+      } catch (e) {
+        showResponse('login-response', 'login-status', 'ERR', { error: e.message }, false);
+      }
+    }
+
+    // ── Get Profile ───────────────────────────────────────────
+    async function doGetProfile() {
+      showPending('get-profile-response', 'get-profile-status');
+      try {
+        const { status, ok, data } = await request('GET', `${API}/profile/`, null, true);
+        showResponse('get-profile-response', 'get-profile-status', status, data, ok);
+      } catch (e) {
+        showResponse('get-profile-response', 'get-profile-status', 'ERR', { error: e.message }, false);
+      }
+    }
+
+    // ── Update Profile ────────────────────────────────────────
+    async function doPutProfile() {
+      showPending('put-profile-response', 'put-profile-status');
+      const body = {};
+      const u = document.getElementById('put-username').value;
+      const b = document.getElementById('put-bio').value;
+      if (u) body.username = u;
+      if (b) body.bio = b;
+      try {
+        const { status, ok, data } = await request('PUT', `${API}/profile/`, body, true);
+        showResponse('put-profile-response', 'put-profile-status', status, data, ok);
+      } catch (e) {
+        showResponse('put-profile-response', 'put-profile-status', 'ERR', { error: e.message }, false);
+      }
+    }
+    // ── Create Project ────────────────────────────────────────
+    async function doCreateProject() {
+      showPending('create-proj-response', 'create-proj-status');
+      try {
+        const { status, ok, data } = await request('POST', 'http://localhost:8000/api/projects/', {
+          name: document.getElementById('proj-name').value,
+          description: document.getElementById('proj-desc').value,
+        }, true);
+        showResponse('create-proj-response', 'create-proj-status', status, data, ok);
+      } catch (e) {
+        showResponse('create-proj-response', 'create-proj-status', 'ERR', { error: e.message }, false);
+      }
+    }
+
+    // ── List Projects ─────────────────────────────────────────
+    async function doListProjects() {
+      showPending('list-proj-response', 'list-proj-status');
+      try {
+        const { status, ok, data } = await request('GET', 'http://localhost:8000/api/projects/', null, true);
+        showResponse('list-proj-response', 'list-proj-status', status, data, ok);
+      } catch (e) {
+        showResponse('list-proj-response', 'list-proj-status', 'ERR', { error: e.message }, false);
+      }
+    }
+
+    // ── Delete Project ────────────────────────────────────────
+    async function doDeleteProject() {
+      const id = document.getElementById('del-proj-id').value;
+      showPending('del-proj-response', 'del-proj-status');
+      try {
+        const { status, ok, data } = await request('DELETE', `http://localhost:8000/api/projects/${id}/`, null, true);
+        if (status === 204) {
+          showResponse('del-proj-response', 'del-proj-status', 204, { detail: 'Project deleted.' }, true);
+        } else {
+          showResponse('del-proj-response', 'del-proj-status', status, data, ok);
+        }
+      } catch (e) {
+        showResponse('del-proj-response', 'del-proj-status', 'ERR', { error: e.message }, false);
+      }
+    }
+  </script>
 </body>
+
 </html>

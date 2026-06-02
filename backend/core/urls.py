@@ -8,4 +8,7 @@ urlpatterns = [
     # All accounts endpoints: /api/accounts/register/, /login/, /profile/
     # `include()` delegates any URL starting with this prefix to accounts/urls.py.
     path("api/accounts/", include("accounts.urls")),
+
+    # All project endpoints: /api/projects/, /api/projects/<id>/
+    path("api/projects/", include("projects.urls")),
 ]
