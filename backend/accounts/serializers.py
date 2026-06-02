@@ -79,3 +79,14 @@ class UserProfileSerializer(serializers.ModelSerializer):
         # but cannot be changed via this serializer.
         # We don't want users changing their email through the profile endpoint.
         read_only_fields = ["id", "email"]
+
+
+# ─────────────────────────────────────────────
+# 3. Login Serializer
+# ─────────────────────────────────────────────
+
+class LoginSerializer(serializers.Serializer):
+    # Note: plain Serializer, NOT ModelSerializer
+    # We're not reading from or writing to the DB here.
+    email = serializers.EmailField()
+    password = serializers.CharField(write_only=True)

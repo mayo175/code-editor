@@ -39,7 +39,9 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     # Third-party apps
+    'corsheaders',               # Allows browser clients on other origins to call the API
     'rest_framework',
+    'rest_framework.authtoken',  # Enables token-based authentication (creates the Token table)
 
     # Our apps
     'accounts',
@@ -47,6 +49,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'corsheaders.middleware.CorsMiddleware',  # Must be before CommonMiddleware
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -86,6 +89,31 @@ DATABASES = {
 }
 
 AUTH_USER_MODEL = "accounts.User"
+
+# ─────────────────────────────────────────────
+# CORS — Cross-Origin Resource Sharing
+# ─────────────────────────────────────────────
+# Allow any origin in development so our HTML tester (and any frontend) can call the API.
+# In production, replace with: CORS_ALLOWED_ORIGINS = ["https://yourfrontend.com"]
+CORS_ALLOW_ALL_ORIGINS = True
+
+# ─────────────────────────────────────────────
+# Django REST Framework configuration
+# ─────────────────────────────────────────────
+REST_FRAMEWORK = {
+    # TokenAuthentication → clients send `Authorization: Token <key>` header.
+    # SessionAuthentication → allows the browsable API in the browser to work.
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework.authentication.TokenAuthentication",
+        "rest_framework.authentication.SessionAuthentication",
+    ],
+
+    # By default, require authentication for every endpoint.
+    # Individual views can override this (e.g. RegisterView uses AllowAny).
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticated",
+    ],
+}
 
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
