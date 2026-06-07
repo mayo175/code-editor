@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Code Editor</title>
+    <meta name="description" content="Manage your saved Code Editor projects.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark:    #111827;
+            --bg-card:    #162040;
+            --bg-card-hv: #1a2a55;
+            --accent-cyan:#4AF3F8;
+            --text-light: #FFFFFF;
+            --text-muted: #94A3B8;
+            --border:     #1e3a5f;
+            --error:      #f87171;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "JetBrains Mono", monospace;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+        }
+
+        /* ── Top Nav ── */
+        .topnav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.9rem 2rem;
+            border-bottom: 1px solid var(--border);
+            background-color: var(--bg-card);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .topnav .logo {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            letter-spacing: -0.3px;
+        }
+
+        .topnav .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .topnav .user-email {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .btn-logout {
+            padding: 0.4rem 0.85rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            color: var(--text-muted);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .btn-logout:hover {
+            border-color: var(--error);
+            color: var(--error);
+        }
+
+        /* ── Main content ── */
+        .main {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+        }
+
+        /* ── Page header row ── */
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .btn-new {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.55rem 1.1rem;
+            background-color: var(--accent-cyan);
+            color: var(--bg-dark);
+            border: none;
+            border-radius: 6px;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+
+        .btn-new:hover  { opacity: 0.88; }
+        .btn-new:active { transform: scale(0.97); }
+
+        .btn-new .plus {
+            font-size: 1.1rem;
+            line-height: 1;
+            margin-top: -1px;
+        }
+
+        /* ── Project grid ── */
+        #projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        /* ── Project card ── */
+        .project-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: border-color 0.2s, transform 0.15s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-2px);
+        }
+
+        .card-body {
+            padding: 1.2rem 1.2rem 0.8rem;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .card-icon {
+            font-size: 1.4rem;
+            color: var(--accent-cyan);
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+            letter-spacing: -2px;
+        }
+
+        .card-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-light);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 0.3rem;
+        }
+
+        .card-date {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.7rem 1rem;
+            border-top: 1px solid var(--border);
+            align-items: center;
+        }
+
+        .btn-open, .btn-delete {
+            padding: 0.35rem 0.7rem;
+            border-radius: 4px;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.72rem;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+        }
+
+        .btn-open {
+            background: transparent;
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+        }
+
+        .btn-open:hover {
+            background-color: var(--accent-cyan);
+            color: var(--bg-dark);
+        }
+
+        .btn-delete {
+            background: transparent;
+            color: var(--text-muted);
+        }
+
+        .btn-delete:hover {
+            color: var(--error);
+            border-color: var(--error);
+        }
+
+        /* Inline delete confirmation */
+        .confirm-text {
+            font-size: 0.72rem;
+            color: var(--error);
+            flex: 1;
+        }
+
+        .btn-confirm-delete, .btn-cancel-delete {
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.7rem;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .btn-confirm-delete {
+            background: var(--error);
+            color: #fff;
+        }
+
+        .btn-cancel-delete {
+            background: transparent;
+            color: var(--text-muted);
+            border-color: var(--border);
+        }
+
+        /* Card remove animation */
+        @keyframes card-fade-out {
+            to { opacity: 0; transform: scale(0.95); }
+        }
+
+        .card-removing {
+            animation: card-fade-out 0.2s ease forwards;
+        }
+
+        /* ── Empty state ── */
+        #empty-state {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            padding: 4rem 2rem;
+            text-align: center;
+            grid-column: 1 / -1;
+        }
+
+        .empty-icon {
+            font-size: 2.2rem;
+            opacity: 0.3;
+        }
+
+        .empty-title {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .empty-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            opacity: 0.6;
+            font-weight: 300;
+        }
+
+        /* ── Loading state ── */
+        #loading-state {
+            display: none;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            font-weight: 300;
+            padding: 3rem 0;
+            text-align: center;
+            grid-column: 1 / -1;
+        }
+
+        .error-msg {
+            font-size: 0.82rem;
+            color: var(--error);
+            grid-column: 1 / -1;
+            padding: 2rem 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ── Top Nav ── -->
+    <nav class="topnav">
+        <span class="logo">Code Editor 🤖</span>
+        <div class="user-info">
+            <span class="user-email" id="user-email"></span>
+            <button class="btn-logout" id="logout-btn" onclick="logout()">Log out</button>
+        </div>
+    </nav>
+
+    <!-- ── Main ── -->
+    <main class="main">
+
+        <div class="page-header">
+            <h1>My Projects</h1>
+            <button class="btn-new" id="new-project-btn" onclick="createProject()">
+                <span class="plus">+</span> New Project
+            </button>
+        </div>
+
+        <!-- Grid holds cards + special states -->
+        <div id="projects-grid">
+            <div id="loading-state">Loading projects…</div>
+            <div id="empty-state">
+                <div class="empty-icon">{ }</div>
+                <div class="empty-title">No projects yet</div>
+                <div class="empty-sub">Click "New Project" to get started</div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="projects.js"></script>
+    <script>
+        (async () => {
+            // Guard: redirect to login if not authenticated
+            const user = await checkAuth();
+            if (!user) return;
+
+            // Show user's email in navbar
+            document.getElementById('user-email').textContent = user.email;
+
+            // Load their projects
+            loadProjects();
+        })();
+    </script>
+
+</body>
+
+</html>
