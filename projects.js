@@ -21,7 +21,7 @@ async function loadProjects() {
     try {
         const res = await fetch(`${API_BASE}/api/projects/`, {
             method: 'GET',
-            credentials: 'include',
+            headers: authHeaders(),
         });
 
         if (!res.ok) throw new Error('Failed to fetch projects');
@@ -108,11 +108,9 @@ async function deleteProject(id, triggerEl) {
 
     document.getElementById(`confirm-del-${id}`).addEventListener('click', async () => {
         try {
-            const csrfToken = await getCsrfToken();
             const res = await fetch(`${API_BASE}/api/projects/${id}/`, {
                 method: 'DELETE',
-                credentials: 'include',
-                headers: { 'X-CSRFToken': csrfToken },
+                headers: authHeaders(),
             });
 
             if (res.ok || res.status === 204) {

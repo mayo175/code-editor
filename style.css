@@ -75,3 +75,119 @@ iframe{
     margin-top: 3px;
     margin-bottom: 10px;
 }
+
+/* ── Editor Top Bar ──────────────────────────── */
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.6rem 1.2rem;
+    background-color: var(--bg-primary);
+    border-bottom: 1px solid rgba(74, 243, 248, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.topbar-logo {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent-cyan);
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.topbar-logo:hover {
+    opacity: 0.8;
+}
+
+.project-name-input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.35rem 0.7rem;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(74, 243, 248, 0.2);
+    border-radius: 5px;
+    color: var(--text-light);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.project-name-input:focus {
+    border-color: var(--accent-cyan);
+}
+
+.project-name-input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-shrink: 0;
+}
+
+.save-status {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.45);
+    min-width: 4rem;
+    text-align: right;
+}
+
+.save-status.saving  { color: var(--accent-aqua); }
+.save-status.saved   { color: #34d399; }
+.save-status.error   { color: #f87171; }
+
+.btn-save {
+    padding: 0.38rem 0.9rem;
+    background-color: var(--accent-cyan);
+    color: var(--bg-dark);
+    border: none;
+    border-radius: 5px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn-save:hover  { opacity: 0.85; }
+.btn-save:active { transform: scale(0.97); }
+.btn-save:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-dashboard {
+    padding: 0.38rem 0.85rem;
+    background: transparent;
+    border: 1px solid rgba(74, 243, 248, 0.3);
+    border-radius: 5px;
+    color: var(--accent-cyan);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.78rem;
+    text-decoration: none;
+    transition: background-color 0.15s;
+}
+
+.btn-dashboard:hover {
+    background-color: rgba(74, 243, 248, 0.08);
+}
+
+.btn-logout-editor {
+    padding: 0.38rem 0.85rem;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 5px;
+    color: rgba(255, 255, 255, 0.45);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+}
+
+.btn-logout-editor:hover {
+    border-color: #f87171;
+    color: #f87171;
+}

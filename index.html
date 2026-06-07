@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Code editor</title>
+    <title>Code Editor</title>
     <link rel="stylesheet" href="style.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,8 +14,30 @@
 </head>
 
 <body>
+
+    <!-- ── Top Bar ── -->
+    <div class="topbar">
+        <a class="topbar-logo" href="dashboard.html">Code Editor 🤖</a>
+        <input
+            type="text"
+            id="project-name"
+            class="project-name-input"
+            placeholder="Untitled"
+            maxlength="100"
+            autocomplete="off"
+        >
+        <div class="topbar-actions">
+            <span id="save-status" class="save-status"></span>
+            <button id="save-btn" class="btn-save" onclick="saveProject()">Save</button>
+            <a href="dashboard.html" class="btn-dashboard">Dashboard</a>
+            <button class="btn-logout-editor" onclick="logout()">Log out</button>
+        </div>
+    </div>
+
+    <!-- Hidden: tracks the currently loaded project ID -->
+    <input type="hidden" id="project-id" value="">
+
     <section class='container'>
-        <h1>Code Editor 🤖</h1>
 
         <div class="editor">
             <div class="left">
@@ -35,6 +57,7 @@
         </div>
         
     </section>
+    <script src="auth.js"></script>
     <script src="script.js"></script>
 
 </body>

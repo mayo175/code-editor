@@ -1,30 +1,24 @@
 /**
  * auth.js — Shared authentication helpers
  *
- * Relies on Django's session-based (cookie) auth.
+ * Relies on DRF Token authentication.
  * Backend runs at http://localhost:8000
+ * Token is stored in localStorage as "authToken".
  */
 
 const API_BASE = 'http://localhost:8000';
 
-/* ────────────────────────────────────────────────
-   getCsrfToken()
-   Fetches a CSRF cookie from Django's /api/auth/csrf/
-   endpoint and returns the token string.
-   ──────────────────────────────────────────────── */
-async function getCsrfToken() {
-    try {
-        await fetch(`${API_BASE}/api/auth/csrf/`, {
-            method: 'GET',
-            credentials: 'include',
-        });
-    } catch (_) {
-        // Ignore — the cookie may already exist
-    }
+/* ── Token helpers ──────────────────────────────── */
+function getToken()          { return localStorage.getItem('authToken'); }
+function setToken(token)     { localStorage.setItem('authToken', token); }
+function clearToken()        { localStorage.removeItem('authToken'); }
 
-    // Read the csrftoken cookie Django sets
-    const match = document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/);
-    return match ? match[1] : '';
+/* ── Build auth header ──────────────────────────── */
+function authHeaders(extra = {}) {
+    const headers = { 'Content-Type': 'application/json', ...extra };
+    const token = getToken();
+    if (token) headers['Authorization'] = `Token ${token}`;
+    return headers;
 }
 
 /* ────────────────────────────────────────────────
@@ -33,13 +27,17 @@ async function getCsrfToken() {
    or null if not authenticated.
    ──────────────────────────────────────────────── */
 async function getUser() {
+    const token = getToken();
+    if (!token) return null;
+
     try {
-        const res = await fetch(`${API_BASE}/api/auth/user/`, {
+        const res = await fetch(`${API_BASE}/api/accounts/profile/`, {
             method: 'GET',
-            credentials: 'include',
+            headers: authHeaders(),
         });
         if (res.ok) return await res.json();
     } catch (_) {}
+
     return null;
 }
 
@@ -78,21 +76,9 @@ async function checkAuth(options = {}) {
 
 /* ────────────────────────────────────────────────
    logout()
-   Calls the logout API endpoint and redirects the
-   user to login.html.
+   Clears the stored token and redirects to login.
    ──────────────────────────────────────────────── */
-async function logout() {
-    try {
-        const csrfToken = await getCsrfToken();
-        await fetch(`${API_BASE}/api/auth/logout/`, {
-            method: 'POST',
-            credentials: 'include',
-            headers: {
-                'X-CSRFToken': csrfToken,
-            },
-        });
-    } catch (_) {
-        // Always redirect regardless of errors
-    }
+function logout() {
+    clearToken();
     window.location.href = 'login.html';
 }

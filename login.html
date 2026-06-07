@@ -247,21 +247,16 @@
             statusEl.className = 'status-msg';
 
             try {
-                const csrfToken = await getCsrfToken();
-
-                const res = await fetch('http://localhost:8000/api/auth/login/', {
+                const res = await fetch(`${API_BASE}/api/accounts/login/`, {
                     method: 'POST',
-                    credentials: 'include',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRFToken': csrfToken,
-                    },
+                    headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email, password }),
                 });
 
                 const data = await res.json();
 
                 if (res.ok) {
+                    setToken(data.token);
                     showStatus('Login successful! Redirecting…', 'success');
                     setTimeout(() => { window.location.href = 'dashboard.html'; }, 600);
                 } else {
